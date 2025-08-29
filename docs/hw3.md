@@ -14,13 +14,13 @@
 > [!CAUTION]
 > ahhhhhhh
 
-'''ruby
+```ruby
 def Class idk
     blah blah blah
-'''
-![Here is an image](https://share.google/images/vI6km19Wre4K5kWSO)
+```
+We use ![Canvas](https://montana.instructure.com/courses/19668/files/3158207?module_item_id=1957092) to submit stuff
 
-![canvas link](https://montana.instructure.com/courses/19668/files/3158207?module_item_id=1957092)
+![Image I took from github tutorial](https://myoctocat.com/assets/images/base-octocat.svg)
 
 ### List time
 - list 
