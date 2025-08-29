@@ -18,7 +18,7 @@
 def Class idk
     blah blah blah
 ```
-We use ![Canvas](https://montana.instructure.com/courses/19668/files/3158207?module_item_id=1957092) to submit stuff
+Here is a ![website](https://www.car.com)
 
 ![Image I took from github tutorial](https://myoctocat.com/assets/images/base-octocat.svg)
 
