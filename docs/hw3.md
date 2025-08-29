@@ -18,7 +18,7 @@
 def Class idk
     blah blah blah
 ```
-Here is a ![website](https://www.car.com)
+Here is a [website](https://www.car.com)
 
 ![Image I took from github tutorial](https://myoctocat.com/assets/images/base-octocat.svg)
 
