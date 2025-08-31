@@ -27,9 +27,9 @@ rule :
     structure:
       action: add
 
-  # Set (soft) maximum line length to 80 characters
+  # Set (soft) maximum line length to 120 characters
   length_001:
-    length: 80
+    length: 120
   
   # Only let us declare one signal per line
   signal_015 :
