@@ -83,5 +83,8 @@ architecture de10nano_arch of de10nano_top is
 begin
 
   -- Add VDHL code to connect the four switches (SW) to four LEDs
+  led(3 downto 0) <= sw;
+  led(7 downto 4) <= "0000";
+  
 
 end architecture de10nano_arch;
