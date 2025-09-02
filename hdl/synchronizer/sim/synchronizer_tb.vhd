@@ -26,4 +26,53 @@ begin
             sync => sync_tb
         );
 
+    clk_tb <= not clk_tb after CLK_PERIOD / 2;
+
+    -- Create async output signal
+    async_stim : process
+    begin
+	wait for 0.5 * CLK_PERIOD;
+	async_tb <= '0';
+	
+	-- Go high between clk edges
+	wait for 0.25 * CLK_PERIOD;
+	async_tb <= '1';
+
+	-- Async_tb goes low again
+	wait for 2 * CLK_PERIOD;
+	async_tb <= '0';
+
+	wait;
+    end process async_stim;
+
+    check_output : process
+    begin
+        
+        wait until rising_edge(clk_tb);
+        wait for 1 ns;
+        assert_eq(sync_tb, '0', "0 at first clock edge");
+
+        wait until rising_edge(clk_tb);
+        wait for 1 ns;
+        assert_eq(sync_tb, '0', "0 at second clock edge");
+
+        wait until rising_edge(clk_tb);
+        wait for 1 ns;
+        assert_eq(sync_tb, '1', "1 at third clock edge");
+
+        wait until rising_edge(clk_tb);
+        wait for 1 ns;
+        assert_eq(sync_tb, '1', "1 at fourth clock edge");
+
+        wait until rising_edge(clk_tb);
+        wait for 1 ns;
+        assert_eq(sync_tb, '0', "0 at fifth clock edge");
+
+        wait until rising_edge(clk_tb);
+        wait for 1 ns;
+
+        -- This tells the sim to finish
+        std.env.finish;
+    end process check_output;
+
 end architecture;
