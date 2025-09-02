@@ -11,7 +11,7 @@ end entity synchronizer;
 
 architecture arch of synchronizer is
 
-    signal Q1 : std_logic;
+    signal Q1 : std_logic := '0';
 
 begin
     process(clk)
