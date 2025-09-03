@@ -31,13 +31,111 @@ package assert_pkg is
     procedure assert_that(msg: string; actual, expected, tolerance: real := REAL_DELTA_MAX);
     procedure assert_that(msg: string; actual, expected: float; tolerance: real := FLOAT_DELTA_MAX);
 
-end;
+  procedure assert_failure (
+    msg : string
+  );
+
+  procedure assert_true (
+    expr : boolean;
+    msg  : string
+  );
+
+  procedure assert_false (
+    expr : boolean;
+    msg  : string
+  );
+
+  procedure assert_eq (
+    actual   : std_logic;
+    expected : std_logic;
+    msg      : string
+  );
+
+  procedure assert_eq (
+    actual   : integer;
+    expected : integer;
+    msg      : string
+  );
+
+  procedure assert_eq (
+    actual   : std_logic_vector;
+    expected : std_logic_vector;
+    msg      : string
+  );
+
+  procedure assert_eq (
+    actual   : unsigned;
+    expected : unsigned;
+    msg      : string
+  );
+
+  procedure assert_that (
+    msg  : string;
+    expr : boolean
+  );
+
+  procedure assert_that (
+    msg  : string;
+    expr : std_logic
+  );
+
+  procedure assert_that (
+    msg      : string;
+    actual   : std_logic;
+    expected : std_logic
+  );
+
+  procedure assert_that (
+    msg      : string;
+    actual   : std_logic_vector;
+    expected : std_logic_vector
+  );
+
+  procedure assert_that (
+    msg      : string;
+    actual   : unsigned;
+    expected : unsigned
+  );
+
+  procedure assert_that (
+    msg      : string;
+    actual   : integer;
+    expected : integer
+  );
+
+  procedure assert_that (
+    msg       : string;
+    actual    : real;
+    expected  : real;
+    tolerance : real := REAL_DELTA_MAX
+  );
+
+  procedure assert_that (
+    msg       : string;
+    actual    : float;
+    expected  : float;
+    tolerance : real := FLOAT_DELTA_MAX
+  );
+
+end package assert_pkg;
 
 package body assert_pkg is
 
-    procedure assert_true(expr: boolean; msg: string) is begin
-        assert_that(msg, expr);
-    end;
+  procedure assert_failure (
+    msg : string
+  ) is
+  begin
+    report "error: " & msg
+      severity failure;
+  end procedure assert_failure;
+
+  procedure assert_true (
+    expr : boolean;
+    msg  : string
+  ) is
+  begin
+    assert_that(msg, expr);
+  end procedure assert_true;
 
     procedure assert_false(expr: boolean; msg: string) is begin
         assert_that(msg, not expr);
