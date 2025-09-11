@@ -86,7 +86,7 @@ architecture testbench of timed_counter_tb is
         dut_200ns_counter : component timed_counter
             generic map (
                 CLK_FREQUENCY => (1 sec / CLK_PERIOD),
-                COUNT_TIME    => HUNDRED_NS
+                COUNT_TIME    => TWOHUNDRED_NS
             )
             port map (
                 clk    => clk_tb,
@@ -154,6 +154,8 @@ architecture testbench of timed_counter_tb is
                     predict_counter_done(HUNDRED_NS, enable_100ns_tb, done_100ns_tb, clock_cycle);
                 end loop;
             end loop;
+            wait_for_clock_edge(clk_tb);
+            enable_100ns_tb <= false;
             
             -- 200ns timed counter test cases
             print("testing 200 ns timer: enabled");

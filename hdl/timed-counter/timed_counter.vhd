@@ -61,7 +61,7 @@ end entity timed_counter_200ns;
 architecture counter_200ns of timed_counter_200ns is
 
     constant COUNTER_LIMIT : natural := (CLK_FREQUENCY * COUNT_TIME)/ 1 sec;
-    signal counter_value : natural range 0 to 20:= 0;
+    signal counter_value : natural range 0 to 50:= 0;
 
     begin
 
