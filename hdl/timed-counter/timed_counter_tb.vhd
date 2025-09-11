@@ -83,6 +83,7 @@ architecture testbench of timed_counter_tb is
                 wait_for_clock_edge(clk_tb);
                 predict_counter_done(HUNDReD_NS, enable_100ns_tb, done_100ns_tb, clock_cycle);
             end loop; 
+            enable_100ns_tb <= false;
 
             -- Other test cases go here
             print("testing 100 ns timer: disabled");
