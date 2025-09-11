@@ -119,7 +119,6 @@ architecture testbench of timed_counter_tb is
                 wait_for_clock_edge(clk_tb);
                 predict_counter_done(HUNDRED_NS, enable_100ns_tb, done_100ns_tb, clock_cycle);
             end loop;
-            wait_for_clock_edge(clk_tb);
             enable_100ns_tb <= true;
             for j in 0 to 1 loop
                 for clock_cycle in 0 to (HUNDRED_NS / CLK_PERIOD) loop
@@ -127,7 +126,7 @@ architecture testbench of timed_counter_tb is
                     predict_counter_done(HUNDRED_NS, enable_100ns_tb, done_100ns_tb, clock_cycle);
                 end loop;
             end loop; 
-            
+
             std.env.finish;
             
         end process stimuli_and_checker;

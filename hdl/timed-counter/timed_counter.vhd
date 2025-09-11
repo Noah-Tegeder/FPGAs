@@ -28,11 +28,14 @@ architecture counter of timed_counter is
                     if counter_value = COUNTER_LIMIT then
                         done <= True;
                         counter_value <= 0;
+                    else
+                        counter_value <= counter_value + 1;
                     end if;
-                    counter_value <= counter_value + 1;
+                    -- counter_value <= counter_value + 1;
                 end if;
             end if;
             if not(enable) then
+                done <= false;
                 counter_value <= 0;
             end if;
         end process timer;
