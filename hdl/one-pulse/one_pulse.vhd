@@ -19,18 +19,10 @@ architecture arch of one_pulse is
         begin
             if(rst = '1') then
                 pulse <= '0';
+            elsif(rising_edge(input)) then
+                pulse <= '1';
             elsif(rising_edge(clk)) then
-                if(input = '0') then
-                    pulse_done <= FALSE;
-                end if;
-                if(pulse_done = FALSE) then
-                    if(input <= '1') then
-                        pulse <= '1';
-                        pulse_done <= TRUE;
-                    end if;
-                else
-                    pulse <= '0';
-                end if;
+                pulse <= '0';
             end if;
         end process;
 

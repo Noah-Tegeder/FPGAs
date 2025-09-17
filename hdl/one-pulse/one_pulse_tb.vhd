@@ -19,11 +19,11 @@ architecture testbench of one_pulse_tb is
 
     constant BOUNCE_PERIOD : time := 100 ns;
 
-    constant INPUT_HIGH_TIME       : time    := 1000 ns;
-    constant INPUT_CYCLES_1US     : natural := DEBOUNCE_TIME_1US / BOUNCE_PERIOD;
-    constant INPUT_CLK_CYCLES_1US : natural := DEBOUNCE_TIME_1US / CLK_PERIOD;
+    constant INPUT_HIGH_TIME       : time    := 100 ns;
+    constant INPUT_CYCLES_1NS     : natural := INPUT_HIGH_TIME / BOUNCE_PERIOD;
+    constant INPUT_CLK_CYCLES_1NS : natural := INPUT_HIGH_TIME / CLK_PERIOD;
 
-    constant IDLE_CYCLES : natural := 20;
+    constant IDLE_CYCLES : natural := 5;
     begin
 
         duv : entity work.one_pulse
@@ -36,14 +36,22 @@ architecture testbench of one_pulse_tb is
         clk_tb <= not clk_tb after CLK_PERIOD / 2;
 
         -- Trigger reset at start of program
-        rst_tb <= '1', '0' after 100 ns;
+        rst_tb <= '1', '0' after 50 ns;
 
         stimuli_generator : process
         begin
             -- Wait for some clock cycles
             wait_for_clock_edges(clk_tb, IDLE_CYCLES);
-            
 
+            wait until rising_edge(clk_tb);
+
+            -- input high for 100 ns
+            input_tb <= '1';
+            wait for 100 ns;
+            input_tb <= '0';
+            wait for 100 ns;
+            
+            std.env.finish;
 
         end process;
 
@@ -54,7 +62,6 @@ architecture testbench of one_pulse_tb is
             print("----------------------------------------------------");
             print("testing one_pulse component");
             print("----------------------------------------------------");
-
             -- before the inpt goes high
             print("test: before input high");
 
@@ -62,6 +69,22 @@ architecture testbench of one_pulse_tb is
                 wait_for_clock_edge(clk_tb);
                 pulse_expected := '0';
                 assert_eq(pulse_tb, pulse_expected, "before input high");
+            end loop;
+
+            
+            loop
+                if(input_tb = '1') then
+                    print("test: input goes high");
+                    pulse_expected := '1';
+                    assert_eq(pulse_tb, pulse_expected, "input goes high");
+                    wait for CLK_PERIOD/2;
+                    print("test: input stays high");
+                    pulse_expected := '0';
+                    assert_eq(pulse_tb, pulse_expected, "input stays high");
+                    wait for CLK_PERIOD * 4;
+                    
+                end if;
+                wait until rising_edge(clk_tb);
             end loop;
 
 
