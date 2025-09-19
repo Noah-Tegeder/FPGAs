@@ -24,7 +24,7 @@ begin
     variable tc1_op1      : signed(4 downto 0) := to_signed(-3, 5);
     variable tc1_op2      : signed(2 downto 0) := to_signed(2, 3);
     variable tc1_result   : signed(4 downto 0);
-    constant TC1_EXPECTED : signed(5 downto 0) := to_signed(-1, tc1_result'length);
+    constant TC1_EXPECTED : signed(4 downto 0) := to_signed(-1, tc1_result'length);
 
     -- test case 2 variables
     variable tc2_op1      : unsigned(7 downto 0)            := "10000000";
@@ -34,15 +34,15 @@ begin
     -- test case 3 variables
     variable tc3_op1      : unsigned(31 downto 0)              := to_unsigned(12345678, 32);
     variable tc3_op2      : unsigned(4 downto 0)               := to_unsigned(5, 5);
-    variable tc3_result   : unsigned(35 downto 0);
-    constant TC3_EXPECTED : unsigned(35 downto 0) := to_unsigned(5 * 12345678, tc3_result'length);
+    variable tc3_result   : unsigned(36 downto 0);
+    constant TC3_EXPECTED : unsigned(36 downto 0) := to_unsigned(5 * 12345678, tc3_result'length);
 
     -- test case 4 variables
     variable tc4_a        : unsigned(3 downto 0) := "1011"; -- 1.375
     variable tc4_b        : unsigned(2 downto 0) := "101";  -- 2.5
     variable tc4_c        : unsigned(3 downto 0) := "0010"; -- 1
-    variable tc4_result_temp : unsigned(8 downto 0);
-    variable tc4_result   : unsigned(8 downto 3);
+    variable tc4_result_temp : unsigned(7 downto 0);
+    variable tc4_result   : unsigned(7 downto 3);
     constant TC4_EXPECTED : unsigned(8 downto 3) := "001001";
 
     -- test case 5 variables
@@ -72,11 +72,13 @@ begin
     print("test case 4: a [u4.3] * (b [u3.1] + c [u4.1]), truncated to u[6.1]");
     -- your calculation goes here
     tc4_result_temp := (tc4_a * (tc4_b + tc4_c));
-    tc4_result := tc4_result_temp (8 downto 3);
+    tc4_result := tc4_result_temp (7 downto 3);
     assert_eq(tc4_result, TC4_EXPECTED, "fixed-point addition and multiplication with truncation");
 
     print("test case 5: a [u10] * b [u8.7], truncated to get rid of all fractional bits");
     -- your calculation goes here
+    tc5_res_full_prec := tc5_a * tc5_b;
+    tc5_result := tc5_res_full_prec(17 downto 7);
     assert_eq(tc5_result, TC5_EXPECTED, "fixed-point multiplication with truncation");
 
     std.env.finish;
