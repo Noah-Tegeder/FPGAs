@@ -4,21 +4,21 @@ For this homework, I had to write a debouncer and a one-pulse component and test
 
 ## Deliverables 
 
-# Debouncer
+### Debouncer
 **Transcript Window**
 ![transcript](assets/HW8_Debouncer_Transcript.png)
 
 **Waveform**
 ![waveform](assets/HW8_Debouncer_Waveform.png)
 
-# One-pulse
+### One-pulse
 **Transcript Window**
 ![transcript](assets/HW8_OnePulse_Transcript.png)
 
 **Waveform**
 ![waveform](assets/HW8_OnePulse_Waveform.png)
 
-# Conditioner
+### Conditioner
 **Transcript Window**
 ![transcript](assets/HW8_Conditioner_Transcript.png)
 
