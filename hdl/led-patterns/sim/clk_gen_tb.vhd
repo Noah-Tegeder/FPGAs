@@ -48,6 +48,6 @@ begin
   -- are in their reset/idle state.
 
   rst_tb <= '1', '0' after 50 ns;
-  base_period_tb <= "10000000";
+  base_period_tb <= "00000011";
 
 end architecture;

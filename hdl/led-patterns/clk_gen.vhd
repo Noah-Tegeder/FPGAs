@@ -20,12 +20,16 @@ end entity clk_gen;
 
 architecture arch of clk_gen is
 
+    -- Base clock cycles
+    signal clk_cycles_full : unsigned(33 downto 0);
+    signal clk_cycles_base : unsigned(26 downto 0);
+
     -- max counter values
-    constant CLK_CYCLES_0 : natural := (SYSTEM_CLK_FREQUENCY * to_integer(base_period));
-    constant CLK_CYCLES_1 : natural := (SYSTEM_CLK_FREQUENCY * to_integer(base_period));
-    constant CLK_CYCLES_2 : natural := (SYSTEM_CLK_FREQUENCY * to_integer(base_period));
-    constant CLK_CYCLES_3 : natural := (SYSTEM_CLK_FREQUENCY * to_integer(base_period));
-    constant CLK_CYCLES_4 : natural := (SYSTEM_CLK_FREQUENCY * to_integer(base_period));
+    signal clk_cycles_0 : unsigned(26 downto 0);
+    signal clk_cycles_1 : unsigned(26 downto 0);
+    signal clk_cycles_2 : unsigned(26 downto 0);
+    signal clk_cycles_3 : unsigned(26 downto 0);
+    signal clk_cycles_4 : unsigned(26 downto 0);
     
     -- counter signals for each clock
     signal clk0_counter   : natural := 0;
@@ -33,8 +37,23 @@ architecture arch of clk_gen is
     signal clk2_counter   : natural := 0;
     signal clk3_counter   : natural := 0;
     signal clk4_counter   : natural := 0;
+
+    signal clk_freq_uns   : unsigned(25 downto 0);
     
     begin
+
+        -- Clock cycle calculations for base clock
+        clk_freq_uns <= to_unsigned(SYSTEM_CLK_FREQUENCY,26);
+        clk_cycles_full <= clk_freq_uns * base_period;
+        clk_cycles_base <= clk_cycles_full(33 downto 7);
+
+        -- Clock max value counter calculations
+        clk_cycles_0 <= shift_right(clk_cycles_base,1);
+        clk_cycles_1 <= shift_right(clk_cycles_base,2);
+        clk_cycles_2 <= shift_left(clk_cycles_base,1);
+        clk_cycles_3 <= shift_right(clk_cycles_base,3);
+        clk_cycles_4 <= clk_cycles_base;
+
 
         gen : process(clk)
         begin
@@ -56,7 +75,7 @@ architecture arch of clk_gen is
             elsif(rising_edge(clk)) then
 
                 -- Pattern 0 clock
-                if(clk0_counter = (CLK_CYCLES_0)) then 
+                if(clk0_counter = (clk_cycles_0)) then 
                     clk0_counter <= 0;
                     clk_0 <= not(clk_0);
                 else 
@@ -64,7 +83,7 @@ architecture arch of clk_gen is
                 end if;
 
                 -- Pattern 1 clock
-                if(clk1_counter = (CLK_CYCLES_1)) then 
+                if(clk1_counter = (clk_cycles_1)) then 
                     clk1_counter <= 0;
                     clk_1 <= not(clk_1);
                 else 
@@ -72,15 +91,15 @@ architecture arch of clk_gen is
                 end if;
 
                 -- Pattern 2 clock
-                if(clk2_counter = (CLK_CYCLES_2)) then 
+                if(clk2_counter = (clk_cycles_2)) then 
                     clk2_counter <= 0;
                     clk_2 <= not(clk_2);
                 else 
-                    clk0_counter <= clk0_counter + 1;
+                    clk2_counter <= clk2_counter + 1;
                 end if;
 
                 -- Pattern 3 clock
-                if(clk3_counter = (CLK_CYCLES_3)) then 
+                if(clk3_counter = (clk_cycles_3)) then 
                     clk3_counter <= 0;
                     clk_3 <= not(clk_3);
                 else 
@@ -88,7 +107,7 @@ architecture arch of clk_gen is
                 end if;
 
                 -- Pattern 4 clock
-                if(clk4_counter = (CLK_CYCLES_4)) then 
+                if(clk4_counter = (clk_cycles_4)) then 
                     clk4_counter <= 0;
                     clk_4 <= not(clk_4);
                 else 
