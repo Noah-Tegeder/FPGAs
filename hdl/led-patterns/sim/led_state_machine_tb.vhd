@@ -59,6 +59,69 @@ architecture testbench of led_state_machine_tb is
         wait for 20 ns;
         push_button_tb <= '0';
 
+        -- Wait for some clock cycles
+        wait_for_clock_edges(clk_tb, 8);
+
+        -- Test if system goes to pattern2
+        switches_tb <= "0010";
+        wait until rising_edge(clk_tb);
+        push_button_tb <= '1';
+        wait for 20 ns;
+        push_button_tb <= '0';
+
+        -- Wait for some clock cycles
+        wait_for_clock_edges(clk_tb, 8);
+
+        -- Test if system goes to pattern3
+        switches_tb <= "0011";
+        wait until rising_edge(clk_tb);
+        push_button_tb <= '1';
+        wait for 20 ns;
+        push_button_tb <= '0';
+
+        -- Wait for some clock cycles
+        wait_for_clock_edges(clk_tb, 8);
+
+        -- Test if system goes to pattern4
+        switches_tb <= "0100";
+        wait until rising_edge(clk_tb);
+        push_button_tb <= '1';
+        wait for 20 ns;
+        push_button_tb <= '0';
+
+        -- Wait for some clock cycles
+        wait_for_clock_edges(clk_tb, 8);
+
+        -- Test if system goes to pattern0
+        switches_tb <= "0000";
+        wait until rising_edge(clk_tb);
+        push_button_tb <= '1';
+        wait for 20 ns;
+        push_button_tb <= '0';
+
+        -- Wait for some clock cycles
+        wait_for_clock_edges(clk_tb, 8);
+
+        -- System goes to pattern4
+        switches_tb <= "0100";
+        wait until rising_edge(clk_tb);
+        push_button_tb <= '1';
+        wait for 20 ns;
+        push_button_tb <= '0';
+
+        -- Wait for some clock cycles
+        wait_for_clock_edges(clk_tb, 8);
+
+        -- Test if system goes back after invalid input
+        switches_tb <= "0111";
+        wait until rising_edge(clk_tb);
+        push_button_tb <= '1';
+        wait for 20 ns;
+        push_button_tb <= '0';
+
+        -- Wait for some clock cycles
+        wait_for_clock_edges(clk_tb, 16);
+
 
 
     end process;

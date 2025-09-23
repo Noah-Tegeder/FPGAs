@@ -29,7 +29,7 @@ architecture arch of led_state_machine is
 
     -- Time for one second long counter
     signal clk_freq_uns   : unsigned(25 downto 0);
-    signal one_sec : unsigned(7 downto 0) := "00000001";
+    signal one_sec : unsigned(7 downto 0) := "10000000";
     signal clk_cycles_full : unsigned(33 downto 0);
     signal clk_cycles_one_sec : unsigned(26 downto 0);
 
