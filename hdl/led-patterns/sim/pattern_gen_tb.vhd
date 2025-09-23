@@ -17,11 +17,11 @@ architecture testbench of pattern_gen_tb is
 
 begin
 
-  dut : entity work.pattern_four_gen
+  dut : entity work.pattern_zero_gen
     port map (
       clk       => clk_tb,
       rst       => rst_tb,
-      pattern4     => pattern_tb
+      pattern0     => pattern_tb
     );
 
   clk_tb <= not clk_tb after CLK_PERIOD / 2;
