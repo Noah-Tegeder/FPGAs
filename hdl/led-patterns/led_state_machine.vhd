@@ -55,19 +55,39 @@ architecture arch of led_state_machine is
                 case state is  
                     when pat0 =>
                         prev_state <= pat0;
-                        state <= show when push_button = '1' else pat0;
+								if push_button = '1' then
+									state <= show;
+								else
+									state <= pat0;
+								end if;
                     when pat1 =>
                         prev_state <= pat1;
-                        state <= show when push_button = '1' else pat1;
+                        if push_button = '1' then
+									state <= show;
+								else
+									state <= pat1;
+								end if;
                     when pat2 =>
                         prev_state <= pat2;
-                        state <= show when push_button = '1' else pat2;
+                        if push_button = '1' then
+									state <= show;
+								else
+									state <= pat2;
+								end if;
                     when pat3 =>
                         prev_state <= pat3;
-                        state <= show when push_button = '1' else pat3;
+                        if push_button = '1' then
+									state <= show;
+								else
+									state <= pat3;
+								end if;
                     when pat4 =>
                         prev_state <= pat4;
-                        state <= show when push_button = '1' else pat4;
+                        if push_button = '1' then
+									state <= show;
+								else
+									state <= pat4;
+								end if;
                     when show =>
                         if(show_counter = clk_cycles_one_sec) then
                             show_counter <= 0;

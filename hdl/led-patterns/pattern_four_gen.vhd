@@ -27,8 +27,8 @@ architecture arch of pattern_four_gen is
                 internal_pattern1 <= "100";
                 internal_pattern2 <= "0001";
             elsif(rising_edge(clk)) then
-                internal_pattern1 <= internal_pattern1 ror 1;
-                internal_pattern2 <= internal_pattern2 rol 1;
+                internal_pattern1 <= std_logic_vector(rotate_right(unsigned(internal_pattern1),1));
+                internal_pattern2 <= std_logic_vector(rotate_left(unsigned(internal_pattern2),1));
             end if;
 
         end process;

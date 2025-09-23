@@ -4,7 +4,7 @@ use ieee.std_logic_1164.all;
 entity debouncer is
     generic (
         CLK_FREQUENCY : positive := 50_000_000;
-        DEBOUNCE_TIME : time     := 1 us
+        DEBOUNCE_TIME : time     := 100 ms
     );
     port ( 
         clk     : in    std_logic;

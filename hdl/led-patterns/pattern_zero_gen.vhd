@@ -24,7 +24,7 @@ architecture arch of pattern_zero_gen is
             if(rst = '1') then
                 internal_pattern <= "1000000";
             elsif(rising_edge(clk)) then
-                internal_pattern <= internal_pattern ror 1;
+                internal_pattern <= std_logic_vector(rotate_right(unsigned(internal_pattern),1));
             end if;
 
         end process;

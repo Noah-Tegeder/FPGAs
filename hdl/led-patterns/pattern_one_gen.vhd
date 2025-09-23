@@ -24,7 +24,7 @@ architecture arch of pattern_one_gen is
             if(rst = '1') then
                 internal_pattern <= "0000011";
             elsif(rising_edge(clk)) then
-                internal_pattern <= internal_pattern rol 1;
+                internal_pattern <= std_logic_vector(rotate_left(unsigned(internal_pattern),1));
             end if;
 
         end process;
