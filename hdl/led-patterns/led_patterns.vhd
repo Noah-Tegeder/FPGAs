@@ -52,6 +52,25 @@ architecture arch of led_patterns is
         );
     end component async_conditioner;
 
+    -- State machine component
+    component led_state_machine is
+        generic (
+            SYSTEM_CLK_FREQUENCY : natural := 50_000_000
+        );
+        port (
+            clk         : in    std_logic;
+            rst         : in    std_logic;
+            push_button : in    std_logic;
+            switches    : in    std_logic_vector(3 downto 0);
+            pattern0    : in    std_logic_vector(6 downto 0);
+            pattern1    : in    std_logic_vector(6 downto 0);
+            pattern2    : in    std_logic_vector(6 downto 0);
+            pattern3    : in    std_logic_vector(6 downto 0);
+            pattern4    : in    std_logic_vector(6 downto 0);
+            display     : out   std_logic_vector(6 downto 0)
+        );
+    end component led_state_machine;
+
     -- Pattern generation components
     component pattern_zero_gen is
         port (
@@ -111,6 +130,8 @@ architecture arch of led_patterns is
     signal pattern3_out : std_logic_vector(6 downto 0);
     signal pattern4_out : std_logic_vector(6 downto 0);
 
+    signal pattern_leds : std_logic_vector(6 downto 0);
+
     begin
 
         -- Clock generation port map
@@ -140,6 +161,24 @@ architecture arch of led_patterns is
             rst => rst,
             async => push_button,
             sync => button_out
+        );
+
+        -- State machine port map
+        state_machine_component : led_state_machine
+         generic map(
+            SYSTEM_CLK_FREQUENCY => SYSTEM_CLK_FREQUENCY
+        )
+         port map(
+            clk => clk,
+            rst => rst,
+            push_button => button_out,
+            switches => switches,
+            pattern0 => pattern0_out,
+            pattern1 => pattern1_out,
+            pattern2 => pattern2_out,
+            pattern3 => pattern3_out,
+            pattern4 => pattern4_out,
+            display  => pattern_leds
         );
 
         -- Pattern generation port maps
@@ -176,5 +215,6 @@ architecture arch of led_patterns is
 
         -- Blink led(7) every base period
         led(7) <= clk_base_out;
+        led(6 downto 0) <= pattern_leds;
 
 end architecture;
