@@ -12,6 +12,7 @@ end entity pattern_two_gen;
 
 architecture arch of pattern_two_gen is
 
+    -- internal signal for pattern transition calculations
     signal internal_pattern : unsigned(6 downto 0) := "0000000";
 
     begin

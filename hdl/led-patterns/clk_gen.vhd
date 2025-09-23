@@ -10,6 +10,7 @@ entity clk_gen is
         clk           : in    std_logic;
         rst           : in    std_logic;
         base_period   : in    unsigned(7 downto 0);
+        clk_base      : out   std_logic;
         clk_0         : out   std_logic;
         clk_1         : out   std_logic;
         clk_2         : out   std_logic;
@@ -32,6 +33,7 @@ architecture arch of clk_gen is
     signal clk_cycles_4 : unsigned(26 downto 0);
     
     -- counter signals for each clock
+    signal clk_counter    : natural := 0;
     signal clk0_counter   : natural := 0;
     signal clk1_counter   : natural := 0;
     signal clk2_counter   : natural := 0;
@@ -73,6 +75,14 @@ architecture arch of clk_gen is
                 clk4_counter <= 0;
 
             elsif(rising_edge(clk)) then
+
+                -- Base transition period clock
+                if(clk_counter = (clk_cycles_base)) then 
+                    clk_counter <= 0;
+                    clk_base <= not(clk_base);
+                else 
+                    clk_counter <= clk_counter + 1;
+                end if;
 
                 -- Pattern 0 clock
                 if(clk0_counter = (clk_cycles_0)) then 

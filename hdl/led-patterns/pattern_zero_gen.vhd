@@ -12,6 +12,7 @@ end entity pattern_zero_gen;
 
 architecture arch of pattern_zero_gen is
 
+    -- internal signal for pattern transition calculations
     signal internal_pattern : std_logic_vector(6 downto 0) := "1000000";
 
     begin

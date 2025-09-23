@@ -12,6 +12,7 @@ end entity pattern_three_gen;
 
 architecture arch of pattern_three_gen is
 
+    -- internal signal for pattern transition calculations
     signal internal_pattern : unsigned(6 downto 0) := "1111111";
 
     begin

@@ -12,6 +12,7 @@ end entity pattern_four_gen;
 
 architecture arch of pattern_four_gen is
 
+    -- internal signals for pattern transition calculations
     signal internal_pattern1 : std_logic_vector(2 downto 0) := "100";
     signal internal_pattern2 : std_logic_vector(3 downto 0) := "0001";
 

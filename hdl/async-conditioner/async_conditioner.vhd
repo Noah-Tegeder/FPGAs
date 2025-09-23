@@ -4,8 +4,7 @@ use ieee.numeric_std.all;
 
 entity async_conditioner is
     generic (
-        CLK_FREQUENCY : positive := 50_000_000;
-        DEBOUNCE_TIME : time := 100 ms
+        CLK_FREQUENCY : positive := 50_000_000
     );
     port (
         clk : in std_logic;
