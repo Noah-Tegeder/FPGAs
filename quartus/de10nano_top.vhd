@@ -80,11 +80,35 @@ end entity de10nano_top;
 
 architecture de10nano_arch of de10nano_top is
 
+	signal rst : std_logic := '0';
+	signal push_button : std_logic := '0';
+  signal led_control : boolean := false;
+  signal base_period : unsigned(7 downto 0) := "00011010"; -- ~200 ms
+  signal led_reg_top : std_logic_vector(7 downto 0) := "00000000";
+
 begin
 
-  -- Add VDHL code to connect the four switches (SW) to four LEDs
-  led(3 downto 0) <= sw;
-  led(7 downto 4) <= "0000";
+	-- Route board buttons to rst and push_button
+	rst <= not(push_button_n(0));
+	push_button <= not(push_button_n(1));
+
+  led_pattern_component : entity work.led_patterns
+   generic map(
+      SYSTEM_CLK_FREQUENCY => 50_000_000
+  )
+   port map(
+      clk => fpga_clk1_50,
+      rst => rst,
+      push_button => push_button,
+      switches => sw,
+      sw_led_control => led_control,
+      base_period => base_period,
+      led_reg => led_reg_top,
+      led => led
+  );
+	
+	
+
   
 
 end architecture de10nano_arch;
