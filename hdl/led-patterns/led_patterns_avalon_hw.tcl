@@ -39,15 +39,15 @@ add_fileset QUARTUS_SYNTH QUARTUS_SYNTH "" ""
 set_fileset_property QUARTUS_SYNTH TOP_LEVEL led_patterns_avalon
 set_fileset_property QUARTUS_SYNTH ENABLE_RELATIVE_INCLUDE_PATHS false
 set_fileset_property QUARTUS_SYNTH ENABLE_FILE_OVERWRITE_MODE false
-add_fileset_file led_patterns_avalon.vhd VHDL PATH ../hdl/led-patterns/led_patterns_avalon.vhd TOP_LEVEL_FILE
-add_fileset_file clk_gen.vhd VHDL PATH ../hdl/led-patterns/clk_gen.vhd
-add_fileset_file led_patterns.vhd VHDL PATH ../hdl/led-patterns/led_patterns.vhd
-add_fileset_file led_state_machine.vhd VHDL PATH ../hdl/led-patterns/led_state_machine.vhd
-add_fileset_file pattern_four_gen.vhd VHDL PATH ../hdl/led-patterns/pattern_four_gen.vhd
-add_fileset_file pattern_one_gen.vhd VHDL PATH ../hdl/led-patterns/pattern_one_gen.vhd
-add_fileset_file pattern_three_gen.vhd VHDL PATH ../hdl/led-patterns/pattern_three_gen.vhd
-add_fileset_file pattern_two_gen.vhd VHDL PATH ../hdl/led-patterns/pattern_two_gen.vhd
-add_fileset_file pattern_zero_gen.vhd VHDL PATH ../hdl/led-patterns/pattern_zero_gen.vhd
+add_fileset_file led_patterns_avalon.vhd VHDL PATH led_patterns_avalon.vhd TOP_LEVEL_FILE
+add_fileset_file clk_gen.vhd VHDL PATH clk_gen.vhd
+add_fileset_file led_patterns.vhd VHDL PATH led_patterns.vhd
+add_fileset_file led_state_machine.vhd VHDL PATH led_state_machine.vhd
+add_fileset_file pattern_four_gen.vhd VHDL PATH pattern_four_gen.vhd
+add_fileset_file pattern_one_gen.vhd VHDL PATH pattern_one_gen.vhd
+add_fileset_file pattern_three_gen.vhd VHDL PATH pattern_three_gen.vhd
+add_fileset_file pattern_two_gen.vhd VHDL PATH pattern_two_gen.vhd
+add_fileset_file pattern_zero_gen.vhd VHDL PATH pattern_zero_gen.vhd
 
 
 # 

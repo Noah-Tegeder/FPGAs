@@ -793,9 +793,8 @@ set_instance_assignment -name GLOBAL_SIGNAL OFF -to u0|hps_0|hps_io|border|hps_s
 set_instance_assignment -name GLOBAL_SIGNAL OFF -to u0|hps_0|hps_io|border|hps_sdram_inst|p0|umemphy|uread_datapath|reset_n_fifo_wraddress[3]
 set_instance_assignment -name ENABLE_BENEFICIAL_SKEW_OPTIMIZATION_FOR_NON_GLOBAL_CLOCKS ON -to u0|hps_0|hps_io|border|hps_sdram_inst
 set_instance_assignment -name PLL_COMPENSATION_MODE DIRECT -to u0|hps_0|hps_io|border|hps_sdram_inst|pll0|fbout
+set_global_assignment -name VHDL_FILE "../hdl/led-patterns/led_patterns_avalon.vhd"
 set_global_assignment -name QIP_FILE soc_system/synthesis/soc_system.qip
-set_global_assignment -name VHDL_FILE "//wsl.localhost/Ubuntu/home/noahteg/fpgas/labs-and-homework-Noah-Tegeder/hdl/led-patterns/led_patterns_avalon.vhd"
-set_global_assignment -name QIP_FILE "//wsl.localhost/Ubuntu/home/noahteg/fpgas/labs-and-homework-Noah-Tegeder/quartus/soc_system/synthesis/soc_system.qip"
 set_global_assignment -name VHDL_FILE "//wsl.localhost/Ubuntu/home/noahteg/fpgas/labs-and-homework-Noah-Tegeder/hdl/synchronizer/synchronizer.vhd"
 set_global_assignment -name VHDL_FILE "//wsl.localhost/Ubuntu/home/noahteg/fpgas/labs-and-homework-Noah-Tegeder/hdl/async-conditioner/async_conditioner.vhd"
 set_global_assignment -name VHDL_FILE "//wsl.localhost/Ubuntu/home/noahteg/fpgas/labs-and-homework-Noah-Tegeder/hdl/one-pulse/one_pulse.vhd"
