@@ -24,21 +24,21 @@ end entity;
 
 architecture arch of led_patterns_avalon is
 
-    signal led_control_reg      : std_logic_vector(31 downto 0) := (others => '0');
-    signal led_reg              : std_logic_vector(31 downto 0) := (others => '0');
-    signal base_period_reg      : std_logic_vector(31 downto 0) := (31 downto 7 => '0') & "0000000";
+    signal led_control_reg      : std_logic_vector(31 downto 0) := "00000000000000000000000000000000";
+    signal led_reg              : std_logic_vector(31 downto 0) := "00000000000000000000000000000000";
+    signal base_period_reg      : std_logic_vector(31 downto 0) := "00000000000000000000000000000010";
 
     begin
 
     led_pattern_component : entity work.led_patterns
     port map(
-        clk => fpga_clk1_50,
+        clk => clk,
         rst => rst,
         push_button => push_button,
-        switches => sw,
-        sw_led_control => led_control_reg,
-        base_period => base_period_reg,
-        led_reg => led_reg,
+        switches => switches,
+        sw_led_control => (led_control_reg(0)) = '1',
+        base_period => unsigned(base_period_reg(7 downto 0)),
+        led_reg => led_reg(7 downto 0),
         led => led
     );
 
@@ -57,9 +57,9 @@ architecture arch of led_patterns_avalon is
     avalon_register_write : process(clk)
     begin
         if rst = '1' then
-            led_control_reg <= (others => '0');
-            led_reg         <= (others => '0');
-            base_period_reg <= (31 downto 7 => '0') & "0000000";
+            led_control_reg <= "00000000000000000000000000000000";
+            led_reg         <= "00000000000000000000000000000000";
+            base_period_reg <= "00000000000000000000000000000010";
 
         elsif rising_edge(clk) and avs_write = '1' then
             case avs_address is 

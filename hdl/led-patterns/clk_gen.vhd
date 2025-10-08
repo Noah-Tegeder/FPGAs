@@ -1,3 +1,4 @@
+-- altera vhdl_input_version vhdl_2008
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -41,6 +42,7 @@ architecture arch of clk_gen is
     signal clk4_counter   : natural := 0;
 
     signal clk_freq_uns   : unsigned(25 downto 0);
+
     
     begin
 
