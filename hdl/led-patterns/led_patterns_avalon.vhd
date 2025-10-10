@@ -26,7 +26,7 @@ architecture arch of led_patterns_avalon is
 
     signal led_control_reg      : std_logic_vector(31 downto 0) := "00000000000000000000000000000000";
     signal led_reg              : std_logic_vector(31 downto 0) := "00000000000000000000000000000000";
-    signal base_period_reg      : std_logic_vector(31 downto 0) := "00000000000000000000000000000010";
+    signal base_period_reg      : std_logic_vector(31 downto 0) := "00000000000000000000000000011010";
 
     begin
 
@@ -59,7 +59,7 @@ architecture arch of led_patterns_avalon is
         if rst = '1' then
             led_control_reg <= "00000000000000000000000000000000";
             led_reg         <= "00000000000000000000000000000000";
-            base_period_reg <= "00000000000000000000000000000010";
+            base_period_reg <= "00000000000000000000000000011010";
 
         elsif rising_edge(clk) and avs_write = '1' then
             case avs_address is 
