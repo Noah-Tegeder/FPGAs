@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<library>
-	<path path="../hdl/led-patterns/led_patterns_avalon_hw.tcl"/>
-</library>
