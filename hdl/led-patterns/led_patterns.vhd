@@ -132,8 +132,25 @@ architecture arch of led_patterns is
     signal pattern4_out : std_logic_vector(6 downto 0);
 
     signal pattern_leds : std_logic_vector(6 downto 0);
+    
 
     begin
+
+        
+
+        output_control : process(clk)
+        begin
+            if(rising_edge(clk)) then
+                if(sw_led_control = false) then
+                    -- Blink led(7) every base period
+                    led(7) <= clk_base_out;
+                    led(6 downto 0) <= pattern_leds;
+                elsif(sw_led_control = true) then
+                    led <= led_reg;
+                end if;
+            end if;
+        end process;
+
 
         -- Clock generation port map
         clk_component : clk_gen
@@ -214,8 +231,5 @@ architecture arch of led_patterns is
             pattern4 => pattern4_out
         );
 
-        -- Blink led(7) every base period
-        led(7) <= clk_base_out;
-        led(6 downto 0) <= pattern_leds;
 
 end architecture;
