@@ -1,0 +1,42 @@
+parseArgs
+    while((opt = getopt(input)) != -1 )
+        switch(opt)
+            cases for all possible args, add arg to a list
+    return list of args
+
+int fixedPointtoDec(32 bit value)
+    return decimal value of fixed point number
+
+    
+main
+    list args = parseArgs
+    catch ctrl + c to break
+    if (args is empty){
+        print arguments and how to
+    }
+    if (args contains -f and -p){
+        print error
+        return 0
+    }
+    if (args contains -h){
+        print arguments and how to
+    }
+    if (args contains -v){
+        print led patterns and how long it is being displayed
+    }
+    if (args contains -p){
+        check for <value> and <time>
+        if (<value> <time> format wrong){
+            print error
+            return 0
+        }
+        get <value>
+        get <time>
+        print led patterns and how long it is being displayed
+    }
+    if (args contains -f){
+        get <file>
+        print patterns and times in <file>
+    }
+
+    
