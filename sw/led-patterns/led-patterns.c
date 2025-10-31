@@ -40,8 +40,8 @@
 
 // ---------- Memory map constants ----------
 #define LED_CTRL_ADDR 0xFF200000  // Software control register (1 = SW control)
-#define LED_DATA_ADDR 0xFF200008  // LED output register (lower 8 bits = LEDs)
-#define MAP_SPAN      0x1000      // Map 4 KB (1 page)
+#define LED_DATA_ADDR 0xFF200004  // LED output register (lower 8 bits = LEDs)
+#define PAGE_SIZE     0x1000      // Map 4 KB (1 page)
 
 // ---------- Globals ----------
 static volatile uint32_t *led_ctrl = NULL;
@@ -55,11 +55,11 @@ static bool running = true;
 void handle_sigint(int sig)
 {
     (void)sig;
-    printf("\nCaught Ctrl+C, returning LED control to hardware...\n");
+    printf("\nExiting process, returning LEDs to hardware control\n");
     if (led_ctrl)
         *led_ctrl = 0;  // Disable software control
     if (virtual_base)
-        munmap((void *)virtual_base, MAP_SPAN);
+        munmap((void *)virtual_base, PAGE_SIZE);
     if (fd_mem != -1)
         close(fd_mem);
     exit(0);
@@ -80,26 +80,27 @@ void print_usage(const char *progname)
 }
 
 // ---------- Memory mapping setup ----------
-int map_led_registers()
+int map_memory()
 {
-    fd_mem = open("/dev/mem", O_RDWR | O_SYNC);
-    if (fd_mem == -1) {
-        perror("Error opening /dev/mem");
-        return -1;
+    int fd = open("/dev/mem", O_RDWR | O_SYNC);
+    if (fd == -1)
+    {
+        fprintf(stderr, "failed to open /dev/mem.\n");
+        return 1;
     }
 
-    // Map one page that contains both registers (0xFF200000–0xFF200FFF)
-    virtual_base = mmap(NULL, MAP_SPAN, PROT_READ | PROT_WRITE,
-                        MAP_SHARED, fd_mem, LED_CTRL_ADDR & ~(MAP_SPAN - 1));
-    if (virtual_base == MAP_FAILED) {
-        perror("Error mapping /dev/mem");
-        close(fd_mem);
-        return -1;
+    // Map a page of memory with the addresses
+    uint32_t page_aligned_addr = LED_CTRL_ADDR & ~(PAGE_SIZE - 1);
+    uint32_t *page_virtual_addr = (uint32_t *)mmap(NULL, PAGE_SIZE,PROT_READ | PROT_WRITE, MAP_SHARED, fd, page_aligned_addr);
+    if (page_virtual_addr == MAP_FAILED)
+    {
+        fprintf(stderr, "failed to map memory.\n");
+        return 1;
     }
 
     // Compute virtual addresses
-    uintptr_t base_offset = LED_CTRL_ADDR & (MAP_SPAN - 1);
-    led_ctrl = (uint32_t *)((uint8_t *)virtual_base + base_offset);
+    // uintptr_t base_offset = LED_CTRL_ADDR & (PAGE_SIZE - 1);
+    led_ctrl = (uint32_t *)((uint8_t *)virtual_base);
     led_data = (uint32_t *)((uint8_t *)virtual_base + (LED_DATA_ADDR - LED_CTRL_ADDR));
 
     // Enable software control mode
@@ -114,8 +115,7 @@ void display_pattern(uint32_t value, unsigned int time_ms)
     *led_data = value; // Write pattern to LED register
 
     if (verbose_mode) {
-        printf("LED pattern = 0b" BYTE_TO_BINARY_PATTERN " Display time = %u msec\n",
-               BYTE_TO_BINARY(value), time_ms);
+        printf("LED pattern = 0b" BYTE_TO_BINARY_PATTERN " Display time = %u msec\n", BYTE_TO_BINARY(value), time_ms);
         fflush(stdout);
     }
 
@@ -125,7 +125,10 @@ void display_pattern(uint32_t value, unsigned int time_ms)
     nanosleep(&ts, NULL);
 }
 
-// ---------- Parse a single -p argument ----------
+
+
+
+// ---------- Parse 
 bool parse_pattern_arg(const char *arg, uint32_t *value, unsigned int *time)
 {
     char *comma = strchr(arg, ',');
@@ -173,7 +176,7 @@ int main(int argc, char *argv[])
                 break;
             case 'p':
                 if (f_mode) {
-                    fprintf(stderr, "Error: -p and -f are mutually exclusive.\n");
+                    fprintf(stderr, "Error: Cannot call both -p and -f.\n");
                     return 1;
                 }
                 p_mode = true;
@@ -189,7 +192,7 @@ int main(int argc, char *argv[])
                 break;
             case 'f':
                 if (p_mode) {
-                    fprintf(stderr, "Error: -p and -f are mutually exclusive.\n");
+                    fprintf(stderr, "Error: Cannot call both -p and -f.\n");
                     return 1;
                 }
                 f_mode = true;
@@ -201,15 +204,8 @@ int main(int argc, char *argv[])
         }
     }
 
-    if (!p_mode && !f_mode) {
-        fprintf(stderr, "Error: must specify -p or -f.\n");
-        print_usage(argv[0]);
+    if (map_memory() != 0)
         return 1;
-    }
-
-    if (map_led_registers() != 0)
-        return 1;
-
     // ---------- File mode ----------
     if (f_mode) {
         FILE *fp = fopen(filename, "r");
@@ -226,7 +222,7 @@ int main(int argc, char *argv[])
 
         fclose(fp);
         *led_ctrl = 0;
-        munmap((void *)virtual_base, MAP_SPAN);
+        munmap((void *)virtual_base, PAGE_SIZE);
         close(fd_mem);
         return 0;
     }
@@ -238,7 +234,7 @@ int main(int argc, char *argv[])
     }
 
     *led_ctrl = 0;
-    munmap((void *)virtual_base, MAP_SPAN);
+    munmap((void *)virtual_base, PAGE_SIZE);
     close(fd_mem);
     return 0;
 }
