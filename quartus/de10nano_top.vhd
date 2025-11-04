@@ -263,7 +263,10 @@ architecture de10nano_arch of de10nano_top is
       memory_mem_dm                   : out   std_logic_vector(3 downto 0);
       memory_oct_rzqin                : in    std_logic;
       clk_clk                         : in    std_logic;
-      reset_reset_n                   : in    std_logic
+      reset_reset_n                   : in    std_logic;
+      led_patterns_push_button        : in    std_logic                     := 'X';             -- push_button
+      led_patterns_switches           : in    std_logic_vector(3 downto 0)  := (others => 'X'); -- switches
+      led_patterns_led                : out   std_logic_vector(7 downto 0)                     -- led
     );
   end component soc_system;
 
@@ -273,26 +276,14 @@ architecture de10nano_arch of de10nano_top is
   signal base_period : unsigned(7 downto 0) := "00011010"; -- ~200 ms
   signal led_reg_top : std_logic_vector(7 downto 0) := "00000000";
 
+  signal readdata    : std_logic_vector(7 downto 0) := "00000000";
+
+
 begin
 
 	-- Route board buttons to rst and push_button
 	rst <= not(push_button_n(0));
 	push_button <= not(push_button_n(1));
-
-  led_pattern_component : entity work.led_patterns
-   generic map(
-      SYSTEM_CLK_FREQUENCY => 50_000_000
-  )
-   port map(
-      clk => fpga_clk1_50,
-      rst => rst,
-      push_button => push_button,
-      switches => sw,
-      sw_led_control => led_control,
-      base_period => base_period,
-      led_reg => led_reg_top,
-      led => led
-  );
 	
   u0 : component soc_system
     port map (
@@ -377,7 +368,11 @@ begin
       memory_oct_rzqin   => hps_ddr3_rzq,
 
       clk_clk       => fpga_clk1_50,
-      reset_reset_n => push_button_n(0)
+      reset_reset_n => push_button_n(0),
+
+      led_patterns_push_button        => push_button,        -- led_patterns.push_button
+      led_patterns_switches           => sw,           --             .switches
+      led_patterns_led                => led                --             .led
     );
 	
 
