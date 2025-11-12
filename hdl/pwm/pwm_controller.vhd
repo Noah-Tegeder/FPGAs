@@ -20,22 +20,21 @@ end entity pwm_controller;
 
 architecture arch of pwm_controller is
 
-    signal period_count : unsigned(7 downto 0) := "00000000";
-    signal duty_count     : unsigned(7 downto 0) := "00000000";
+    signal period_count   : natural range 0 to 20 := 0;
+    signal duty_count     : natural range 0 to 20 := 0;
 
     -- Period * duty_cycle: u35.28
     constant MULT : unsigned(6 downto 0) := resize(period * duty_cycle, 35)(34 downto 28);
 
     signal output_temp    : std_logic := '0';
 
-    constant period_lim   : unsigned(5 downto 0) := "00000";
-    constant duty_lim     : unsigned(7 downto 0) := "00000000";
-
     constant CLK_FREQUENCY : positive := (1 sec / CLK_PERIOD);
     constant DUTY_LIMIT    : natural := (MULT * CLK_FREQUENCY) / 1 sec;
     constant PERIOD_LIMIT  : natural := (period(13 downto 8) * CLK_FREQUENCY) / 1 sec;
 
 begin
+
+    output <= output_temp;
 
     process (clk)
     begin
@@ -45,13 +44,13 @@ begin
             period_count <= period_count + 1;
             if period_count = PERIOD_LIMIT then
                 output_temp <= '1';
-                period_count <= "00000";
-                duty_count <= "00000000";
+                period_count <= 0;
+                duty_count <= 0;
             end if;
             if output_temp = '1' then 
                 duty_count <= duty_count + 1;
-                if duty_count = duty_lim then
-                    duty_count <= "00000000";
+                if duty_count = DUTY_LIMIT then
+                    duty_count <= 0;
                     output_temp <= '0';
                 end if;
             end if;
