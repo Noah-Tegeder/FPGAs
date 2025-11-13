@@ -30,5 +30,6 @@ begin
   -- are in their reset/idle state.
 
   rst_tb <= '1', '0' after 50 ns;
+  
 
 end architecture;

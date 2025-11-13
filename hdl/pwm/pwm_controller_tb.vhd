@@ -14,8 +14,8 @@ architecture testbench of pwm_controller_tb is
     
     signal clk_tb : std_logic := '0';
     signal rst_tb : std_logic := '0';
-    signal period_tb : unsigned(14 - 1 downto 0) := "00010000000000"; -- 14.8
-    signal duty_cycle_tb : unsigned(21 - 1 downto 0) := "011000000000000000000"; -- 21.20
+    signal period_tb : unsigned(14 - 1 downto 0) := "00000100000000"; -- 14.8
+    signal duty_cycle_tb : unsigned(21 - 1 downto 0) := "000000000000111111111"; -- 21.20
     signal output_tb : std_logic := '0';
 
 begin
@@ -36,7 +36,17 @@ begin
 
   rst_tb <= '1', '0' after 50 ns;
 
-  period_tb <= "00010000000000";
-  duty_cycle_tb <= "011000000000000000000";
+
+  process
+  begin
+    wait for 10 ms;
+    period_tb <= "00001100000000";
+    duty_cycle_tb <= "000000000111000000000";
+    wait for 10 ms;
+    period_tb <= "00000111000000";
+    duty_cycle_tb <= "000011111000000000000";
+    wait for 50 ms;
+  end process;
+
 
 end architecture;

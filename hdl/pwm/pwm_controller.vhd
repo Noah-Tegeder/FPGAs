@@ -20,37 +20,45 @@ end entity pwm_controller;
 
 architecture arch of pwm_controller is
 
-    signal period_count   : natural range 0 to 20 := 0;
-    signal duty_count     : natural range 0 to 20 := 0;
+    signal period_count   : unsigned(31 downto 0) := "00000000000000000000000000000000";
+    signal duty_count     : unsigned(31 downto 0) := "00000000000000000000000000000000";
 
     -- Period * duty_cycle: u35.28
-    constant MULT : unsigned(6 downto 0) := resize(period * duty_cycle, 35)(34 downto 28);
+    signal mult : unsigned(34 downto 0) := period * duty_cycle;
 
     signal output_temp    : std_logic := '0';
 
-    constant CLK_FREQUENCY : positive := (1 sec / CLK_PERIOD);
-    constant DUTY_LIMIT    : natural := (MULT * CLK_FREQUENCY) / 1 sec;
-    constant PERIOD_LIMIT  : natural := (period(13 downto 8) * CLK_FREQUENCY) / 1 sec;
+
+    signal clk_frequency : unsigned(25 downto 0) := to_unsigned(1 sec / CLK_PERIOD,26);
+    signal duty_limit_temp    : unsigned(60 downto 0);
+    signal duty_limit    : unsigned(32 downto 0);
+    signal period_limit_temp  : unsigned(39 downto 0);
+    signal period_limit  : unsigned(23 downto 0);
 
 begin
 
     output <= output_temp;
+    duty_limit_temp <= (mult * clk_frequency);
+    duty_limit <= duty_limit_temp(60 downto 28);
+    period_limit_temp <= (period * clk_frequency);
+    period_limit <= period_limit_temp(39 downto 16);
 
     process (clk)
     begin
         if rst = '1' then
-            output <= '0';
+            output_temp <= '0';
+            period_count <= "00000000000000000000000000000000";
+            duty_count   <= "00000000000000000000000000000000";
         elsif rising_edge(clk) then
             period_count <= period_count + 1;
-            if period_count = PERIOD_LIMIT then
+            if to_integer(period_count) = period_limit then
                 output_temp <= '1';
-                period_count <= 0;
-                duty_count <= 0;
-            end if;
-            if output_temp = '1' then 
+                period_count <= "00000000000000000000000000000000";
+                duty_count <= "00000000000000000000000000000000";
+            elsif output_temp = '1' then 
                 duty_count <= duty_count + 1;
-                if duty_count = DUTY_LIMIT then
-                    duty_count <= 0;
+                if to_integer(duty_count) = duty_limit then
+                    duty_count <= "00000000000000000000000000000000";
                     output_temp <= '0';
                 end if;
             end if;
