@@ -24,7 +24,7 @@ architecture arch of pwm_controller is
     signal duty_count     : unsigned(31 downto 0) := "00000000000000000000000000000000";
 
     -- Period * duty_cycle: u35.28
-    signal mult : unsigned(34 downto 0) := period * duty_cycle;
+    signal mult : unsigned(34 downto 0);
 
     signal output_temp    : std_logic := '0';
 
@@ -36,7 +36,7 @@ architecture arch of pwm_controller is
     signal period_limit  : unsigned(23 downto 0);
 
 begin
-
+    mult <= period * duty_cycle;
     output <= output_temp;
     duty_limit_temp <= (mult * clk_frequency);
     duty_limit <= duty_limit_temp(60 downto 28);
