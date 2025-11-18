@@ -24,12 +24,20 @@ end entity;
 
 architecture arch of pwm_controller_avalon is
 
-    signal green_duty_reg   : std_logic_vector(20 downto 0) := "00000000000000000000111000000000";
-    signal red_duty_reg     : std_logic_vector(20 downto 0) := "00000000000000000000111000000000";
-    signal blue_duty_reg    : std_logic_vector(20 downto 0) := "00000000000000000000111000000000";
-    signal period_reg       : std_logic_vector(13 downto 0) := "00000000000000000000001100000000";
+    signal green_duty_reg   : std_logic_vector(31 downto 0) := "00000000000000000000111000000000";
+    signal red_duty_reg     : std_logic_vector(31 downto 0) := "00000000000000000000111000000000";
+    signal blue_duty_reg    : std_logic_vector(31 downto 0) := "00000000000000000000111000000000";
+    signal period_reg       : std_logic_vector(31 downto 0) := "00000000000000000000001100000000";
+
+    signal blue    : std_logic;
+    signal red     : std_logic;
+    signal green   : std_logic;
 
     begin
+
+    blue_led <= not(blue);
+    red_led  <= not(red);
+    green_led <= not(green);
 
     red_led_pwm : entity work.pwm_controller
     port map (
@@ -37,7 +45,7 @@ architecture arch of pwm_controller_avalon is
         rst     => rst,
         period  => unsigned(period_reg(13 downto 0)),
         duty_cycle => unsigned(red_duty_reg(20 downto 0)),
-        output  => red_led
+        output  => red
     );
 
     green_led_pwm : entity work.pwm_controller
@@ -46,7 +54,7 @@ architecture arch of pwm_controller_avalon is
         rst     => rst,
         period  => unsigned(period_reg(13 downto 0)),
         duty_cycle => unsigned(green_duty_reg(20 downto 0)),
-        output  => green_led
+        output  => green
     );
 
     blue_led_pwm : entity work.pwm_controller
@@ -55,7 +63,7 @@ architecture arch of pwm_controller_avalon is
         rst     => rst,
         period  => unsigned(period_reg(13 downto 0)),
         duty_cycle => unsigned(blue_duty_reg(20 downto 0)),
-        output  => blue_led
+        output  => blue
     );
 
     avalon_register_read : process(clk)
