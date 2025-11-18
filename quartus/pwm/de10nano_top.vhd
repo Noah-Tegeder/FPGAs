@@ -264,9 +264,9 @@ architecture de10nano_arch of de10nano_top is
       memory_oct_rzqin                : in    std_logic;
       clk_clk                         : in    std_logic;
       reset_reset_n                   : in    std_logic;
-      led_patterns_push_button        : in    std_logic                     := 'X';             -- push_button
-      led_patterns_switches           : in    std_logic_vector(3 downto 0)  := (others => 'X'); -- switches
-      led_patterns_led                : out   std_logic_vector(7 downto 0)                     -- led
+      pwm_controllers_blue_led        : out   std_logic;                                        -- blue_led
+      pwm_controllers_green_led       : out   std_logic;                                        -- green_led
+      pwm_controllers_red_led         : out   std_logic                                        -- red_led
     );
   end component soc_system;
 
@@ -372,19 +372,11 @@ begin
       clk_clk       => fpga_clk1_50,
       reset_reset_n => push_button_n(0),
 
-      led_patterns_push_button        => push_button,        -- led_patterns.push_button
-      led_patterns_switches           => sw,           --             .switches
-      led_patterns_led                => led                --             .led
+      pwm_controllers_blue_led        => gpio_1(2),        -- pwm_controllers.blue_led
+      pwm_controllers_green_led       => gpio_1(1),       --                .green_led
+      pwm_controllers_red_led         => gpio_1(0)         --                .red_led
     );
 	
-	pwm_comp : entity work.pwm_controller
-    port map (
-        clk     => fpga_clk1_50,
-        rst     => rst,
-        period  => period,
-        duty_cycle => duty_cycle,
-        output  => gpio_0(21)
-    );
   
 
 end architecture de10nano_arch;
