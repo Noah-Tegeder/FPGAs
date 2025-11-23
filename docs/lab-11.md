@@ -17,5 +17,5 @@ We set the addresses in the device that the driver is compatible with.
 5. What are the two ways we can write to our device’s registers? In other words, what subsystems do we use to write to our registers?
 We use the misc subsystem, with a character device or creating a device attribute for the registers and using sysfs to export them 
 6. What is the purpose of our struct led_patterns_dev state container?
-It contains the state of the device, with everything that needs to be associated with the device.
+It contains the state of the device and has everything that needs to be associated with the device.
 
